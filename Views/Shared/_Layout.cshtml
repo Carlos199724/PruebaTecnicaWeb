@@ -1,0 +1,290 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sistema</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            overflow-x: hidden;
+            background: #f2f2f2;
+        }
+
+        /* 🔴 HEADER */
+        .topbar {
+            background-color: #c40000;
+            color: white;
+            height: 65px;
+        }
+
+        /* 📌 SIDEBAR */
+        .sidebar {
+            width: 75px;
+            height: 100vh;
+            background: #f5f5f5;
+            transition: 0.3s;
+            overflow: hidden;
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+            .sidebar.expanded {
+                width: 230px;
+            }
+
+            .sidebar img {
+                width: 36px;
+            }
+
+            .sidebar .nav-link {
+                height: 70px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .sidebar .text {
+                display: none;
+                font-size: 15px;
+            }
+
+            .sidebar.expanded .text {
+                display: inline;
+            }
+
+            .sidebar.expanded .nav-link {
+                justify-content: start;
+                padding-left: 20px;
+            }
+
+        /* LOGO */
+        #logoSidebar img {
+            width: 100px;
+        }
+
+        /* ICONOS HEADER */
+        .topbar img {
+            width: 32px;
+            filter: brightness(0) invert(1);
+        }
+
+        /* CONTENIDO */
+        .content {
+            margin-left: 75px;
+            transition: 0.3s;
+        }
+
+            .content.expanded {
+                margin-left: 230px;
+            }
+
+        /* FOOTER */
+        .footer {
+            background: #e6e6e6;
+            padding: 10px 20px;
+            position: fixed;
+            bottom: 0;
+            left: 75px;
+            width: calc(100% - 75px);
+            transition: 0.3s;
+        }
+
+            .footer.expanded {
+                left: 230px;
+                width: calc(100% - 230px);
+            }
+
+            .footer img {
+                height: 50px;
+            }
+
+        /* HOVER */
+        .sidebar .nav-link:hover {
+            background: #e0e0e0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="d-flex">
+
+        <!-- 📌 SIDEBAR -->
+        <div id="sidebar" class="sidebar d-flex flex-column">
+
+            <div class="text-center py-3 d-none" id="logoSidebar">
+                <img src="~/img/logo.png" />
+            </div>
+
+            <a class="nav-link" href="#">
+                <img src="~/img/home.png" />
+                <span class="ms-3 text">Inicio</span>
+            </a>
+
+            <a class="nav-link" href="#">
+                <img src="~/img/company.png" />
+                <span class="ms-3 text">Empresa</span>
+            </a>
+
+            <a class="nav-link" href="#">
+                <img src="~/img/doc.png" />
+                <span class="ms-3 text">Documentos</span>
+            </a>
+
+            <a class="nav-link" href="#">
+                <img src="~/img/search.png" />
+                <span class="ms-3 text">Buscar</span>
+            </a>
+
+        </div>
+
+        <!-- 📌 CONTENIDO -->
+        <div id="content" class="content w-100">
+
+            <!-- 🔴 HEADER -->
+            <div class="topbar d-flex justify-content-between align-items-center px-3">
+
+                <div>
+                    <img src="~/img/header.png" style="width:40px; cursor:pointer;" onclick="toggleMenu()" />
+                </div>
+
+                <div class="d-flex align-items-center">
+                    <img src="~/img/question.png" class="me-3" />
+                    <img src="~/img/notification.png" class="me-3" />
+                    <img src="~/img/perfil.png" class="me-2" />
+
+                    <span style="cursor:pointer;" onclick="abrirModal()">
+                        @Context.Session.GetString("NombreCompleto")
+                    </span>
+                </div>
+            </div>
+
+            <div class="p-4">
+                @RenderBody()
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 🧾 FOOTER -->
+    <div id="footer" class="footer">
+        <img src="~/img/ministerio.png" />
+    </div>
+
+    <!-- 🔴 MODAL LOGOUT -->
+    <div class="modal fade" id="logoutModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-3">
+                <h5>¿Seguro de cerrar sesión?</h5>
+
+                <div class="mt-3">
+                    <a href="/Login/Logout" class="btn btn-danger">Sí</a>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔴 MODAL INACTIVIDAD -->
+    <div class="modal fade" id="sessionModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+
+                <h5>⚠️ Su sesión está a punto de expirar</h5>
+
+                <p>
+                    Por seguridad su sesión expirará en
+                    <strong id="countdown">49</strong> segundos
+                </p>
+
+                <button class="btn btn-primary" onclick="extenderSesion()">
+                    Extender sesión
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // 🔴 SIDEBAR
+        function toggleMenu() {
+            let sidebar = document.getElementById("sidebar");
+            let content = document.getElementById("content");
+            let footer = document.getElementById("footer");
+            let logo = document.getElementById("logoSidebar");
+
+            sidebar.classList.toggle("expanded");
+            content.classList.toggle("expanded");
+            footer.classList.toggle("expanded");
+
+            if (sidebar.classList.contains("expanded")) {
+                logo.classList.remove("d-none");
+            } else {
+                logo.classList.add("d-none");
+            }
+        }
+
+        function abrirModal() {
+            var modal = new bootstrap.Modal(document.getElementById('logoutModal'));
+            modal.show();
+        }
+
+        // 🔥 CONTROL INACTIVIDAD
+        let tiempoInactividad;
+        let contador = 49;
+        let intervalo;
+
+        function resetTimer() {
+            clearTimeout(tiempoInactividad);
+            tiempoInactividad = setTimeout(mostrarAlerta, 10 * 60 * 1000); // 10 min
+        }
+
+        function mostrarAlerta() {
+            let modal = new bootstrap.Modal(document.getElementById('sessionModal'));
+            modal.show();
+
+            contador = 49;
+            document.getElementById("countdown").innerText = contador;
+
+            intervalo = setInterval(() => {
+                contador--;
+                document.getElementById("countdown").innerText = contador;
+
+                if (contador <= 0) {
+                    clearInterval(intervalo);
+                    window.location.href = "/Login/Logout";
+                }
+            }, 1000);
+        }
+
+        function extenderSesion() {
+            clearInterval(intervalo);
+
+            fetch('/Login/KeepAlive');
+
+            let modal = bootstrap.Modal.getInstance(document.getElementById('sessionModal'));
+            modal.hide();
+
+            resetTimer();
+        }
+
+        // 🔥 DETECTAR ACTIVIDAD
+        document.onmousemove = resetTimer;
+        document.onkeypress = resetTimer;
+        document.onclick = resetTimer;
+        document.onscroll = resetTimer;
+
+        // INICIAR
+        resetTimer();
+    </script>
+
+</body>
+</html>

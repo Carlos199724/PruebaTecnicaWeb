@@ -1,0 +1,182 @@
+﻿@model PruebaTecnicaWeb.Models.Usuario
+
+@{
+    ViewData["Title"] = "Perfil";
+}
+
+<style>
+    .card-perfil {
+        border-radius: 12px;
+    }
+
+    .perfil-header img {
+        width: 80px;
+    }
+
+    .tabs {
+        border-bottom: 2px solid #ddd;
+        margin-top: 20px;
+    }
+
+    .tab {
+        margin-right: 25px;
+        padding-bottom: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        color: #777;
+    }
+
+        .tab.active {
+            border-bottom: 3px solid #0d6efd;
+            color: #0d6efd;
+        }
+
+    .input-custom {
+        background: #f3f3f3;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <!-- 🔹 TITULO -->
+    <h6 class="text-muted">Perfil de usuario</h6>
+    <h2 class="mb-4">Perfil de usuario</h2>
+
+    <div class="card shadow p-4 card-perfil">
+
+        <!-- 🔹 HEADER -->
+        <div class="d-flex align-items-center perfil-header">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="me-3" />
+
+            <div>
+                <h4 class="mb-1">
+                    @Model.Nombres @Model.PrimerApellido @Model.SegundoApellido
+                    <span class="badge bg-success ms-2">Activo</span>
+                </h4>
+
+                <div class="text-muted">Administrador de Recursos</div>
+                <div class="text-muted small">011 Ministerio de Salud</div>
+            </div>
+
+        </div>
+
+        <!-- 🔹 TABS -->
+        <div class="tabs d-flex mt-4">
+            <div class="tab active" onclick="cambiarTab('info')">Información básica</div>
+            <div class="tab" onclick="cambiarTab('resp')">Responsabilidades</div>
+            <div class="tab" onclick="cambiarTab('hist')">Historial de responsabilidades</div>
+        </div>
+
+        <!-- 🔹 CONTENIDO TAB 1 -->
+        <div id="tab-info" class="mt-4">
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+                    <label>Nombres</label>
+                    <input class="form-control input-custom" value="@Model.Nombres" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Primer Apellido</label>
+                    <input class="form-control input-custom" value="@Model.PrimerApellido" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Segundo Apellido</label>
+                    <input class="form-control input-custom" value="@Model.SegundoApellido" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Tipo Documento de Identidad</label>
+                    <input class="form-control input-custom" value="@Model.TipoDocumento" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>N° de Documento de Identidad</label>
+                    <input class="form-control input-custom" value="@Model.NumeroDocumento" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Fecha de nacimiento</label>
+                    <input class="form-control input-custom" value="@Model.FechaNacimiento?.ToString("dd / MM / yyyy")" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Nacionalidad</label>
+                    <input class="form-control input-custom" value="@Model.Nacionalidad" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Sexo</label>
+                    <input class="form-control input-custom" value="@Model.Sexo" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Correo electrónico principal</label>
+                    <input class="form-control input-custom" value="@Model.CorreoPrincipal" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Correo electrónico secundario</label>
+                    <input class="form-control input-custom" value="@Model.CorreoSecundario" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Teléfono Móvil</label>
+                    <input class="form-control input-custom" value="@Model.TelefonoMovil" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Teléfono secundario</label>
+                    <input class="form-control input-custom" value="@Model.TelefonoSecundario" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Tipo de Contratación</label>
+                    <input class="form-control input-custom" value="@Model.TipoContratacion" readonly />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Fecha de contratación</label>
+                    <input class="form-control input-custom" value="@Model.FechaContratacion?.ToString("dd / MM / yyyy")" readonly />
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 🔹 TAB 2 -->
+        <div id="tab-resp" class="mt-4 d-none text-center text-muted">
+            <h5>Sin contenido, seguimos trabajando 🚧</h5>
+        </div>
+
+        <!-- 🔹 TAB 3 -->
+        <div id="tab-hist" class="mt-4 d-none text-center text-muted">
+            <h5>Sin contenido, seguimos trabajando 🚧</h5>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function cambiarTab(tab) {
+
+        // ocultar todo
+        document.getElementById("tab-info").classList.add("d-none");
+        document.getElementById("tab-resp").classList.add("d-none");
+        document.getElementById("tab-hist").classList.add("d-none");
+
+        // quitar activo
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+
+        // mostrar
+        document.getElementById("tab-" + tab).classList.remove("d-none");
+
+        // activar tab
+        event.target.classList.add("active");
+    }
+</script>

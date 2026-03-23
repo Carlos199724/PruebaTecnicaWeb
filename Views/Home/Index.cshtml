@@ -1,0 +1,141 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Bienvenida</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* CONTENEDOR GENERAL */
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* NAVBAR */
+        .top-bar {
+            height: 60px;
+            background-color: #b51212;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-right: 20px;
+        }
+
+            .top-bar img {
+                width: 25px;
+            }
+
+        /* 🔥 FONDO IGUAL QUE TU LOGIN */
+        .main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('/img/Illustration.png') no-repeat center center;
+            background-size: cover;
+        }
+
+        /* TARJETA */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0px 6px 20px rgba(0,0,0,0.1);
+        }
+
+            .card img {
+                width: 80px;
+                margin-bottom: 15px;
+            }
+
+            .card h2 {
+                margin-bottom: 10px;
+            }
+
+            .card p {
+                color: #555;
+                font-size: 14px;
+                margin: 5px 0;
+            }
+
+        /* BOTÓN */
+        .btn-login {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #0b5ed7;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+            .btn-login:hover {
+                background-color: #084298;
+            }
+
+        /* FOOTER */
+        .footer {
+            height: 60px;
+            background-color: #e6e6e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+            .footer img {
+                height: 40px;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <!-- NAVBAR -->
+        <div class="top-bar">
+            <img src="~/img/question.png" />
+        </div>
+
+        <!-- CONTENIDO -->
+        <div class="main">
+
+            <div class="card">
+                <img src="~/img/welcome.png" />
+
+                <h2>¡Bienvenida, July!</h2>
+
+                <p>Su cuenta en el aplicativo X está activada.</p>
+                <p>Ya puede iniciar sesión.</p>
+
+                <a href="@Url.Action("Index", "Login")" class="btn-login">
+                    Iniciar sesión
+                </a>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <img src="~/img/ministerio.png" />
+        </div>
+
+    </div>
+
+</body>
+</html>
